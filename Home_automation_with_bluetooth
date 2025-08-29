@@ -1,0 +1,19 @@
+int relayPin = 7;
+char incomingChar;
+
+void setup() {
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, HIGH); // OFF initially
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    incomingChar = Serial.read();
+    if (incomingChar == '1') {
+      digitalWrite(relayPin, LOW);  // Relay ON → LED ON
+    } else if (incomingChar == '0') {
+      digitalWrite(relayPin, HIGH); // Relay OFF → LED OFF
+    }
+  }
+}
